@@ -40,7 +40,6 @@ public class ReactorComputerPortEntity
 
         super(Content.TileEntityTypes.REACTOR_COMPUTERPORT.get(), position, blockState);
         this._ccConnector = IComputerCraftService.SERVICE.get().createConnector("BigReactors-Reactor", this.getPeripheral());
-        // TODO OC
     }
 
     //region IComputerPort
@@ -120,7 +119,7 @@ public class ReactorComputerPortEntity
     //endregion
     //region internals
 
-    private ReactorComputerPeripheral getPeripheral() {
+    protected final ReactorComputerPeripheral getPeripheral() {
 
         if (null == this._peripheral) {
             this._peripheral = new ReactorComputerPeripheral(this);

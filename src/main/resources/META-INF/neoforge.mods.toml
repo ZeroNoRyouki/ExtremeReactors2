@@ -39,3 +39,10 @@ logoFile="logo.png"
     versionRange="${zerocore_versionrange}"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.bigreactors]]
+    modId="opencomputers"
+    type="optional"
+    versionRange="[1.9.4-5,)"
+    ordering="AFTER"
+    side="BOTH"
