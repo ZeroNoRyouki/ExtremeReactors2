@@ -40,7 +40,6 @@ public class EnergizerComputerPortEntity
         super(Content.TileEntityTypes.ENERGIZER_COMPUTERPORT.get(), position, blockState);
 
         this._ccConnector = IComputerCraftService.SERVICE.get().createConnector("BigReactors-Energizer", this.getPeripheral());
-        // TODO OC
     }
 
     //region IComputerPort
@@ -120,7 +119,7 @@ public class EnergizerComputerPortEntity
     //endregion
     //region internals
 
-    private EnergizerComputerPeripheral getPeripheral() {
+    protected final EnergizerComputerPeripheral getPeripheral() {
 
         if (null == this._peripheral) {
             this._peripheral = new EnergizerComputerPeripheral(this);

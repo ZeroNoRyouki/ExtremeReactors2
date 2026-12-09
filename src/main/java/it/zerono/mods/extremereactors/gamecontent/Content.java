@@ -21,6 +21,7 @@ package it.zerono.mods.extremereactors.gamecontent;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.zerono.mods.extremereactors.ExtremeReactors;
+import it.zerono.mods.extremereactors.gamecontent.compat.opencomputers.OCComputerPorts;
 import it.zerono.mods.extremereactors.gamecontent.compat.patchouli.PatchouliCompat;
 import it.zerono.mods.extremereactors.gamecontent.fluid.ReactantFluidBlock;
 import it.zerono.mods.extremereactors.gamecontent.fluid.ReactorFluidType;
@@ -1042,7 +1043,7 @@ public final class Content {
                         () -> Blocks.REACTOR_POWERTAP_FE_PASSIVE_REINFORCED::get);
 
         public static final Supplier<BlockEntityType<ReactorComputerPortEntity>> REACTOR_COMPUTERPORT =
-                registerBlockEntity("reactorcomputerport", ReactorComputerPortEntity::new,
+                registerBlockEntity("reactorcomputerport", OCComputerPorts::reactor,
                         () -> Blocks.REACTOR_COMPUTERPORT_REINFORCED::get);
 
         public static final Supplier<BlockEntityType<ReactorRedstonePortEntity>> REACTOR_REDSTONEPORT =
@@ -1120,7 +1121,7 @@ public final class Content {
                         () -> Blocks.TURBINE_POWERTAP_FE_PASSIVE_REINFORCED::get);
 
         public static final Supplier<BlockEntityType<TurbineComputerPortEntity>> TURBINE_COMPUTERPORT =
-                registerBlockEntity("turbinecomputerport", TurbineComputerPortEntity::new,
+                registerBlockEntity("turbinecomputerport", OCComputerPorts::turbine,
                         () -> Blocks.TURBINE_COMPUTERPORT_REINFORCED::get);
 
         public static final Supplier<BlockEntityType<TurbineRedstonePortEntity>> TURBINE_REDSTONEPORT =
@@ -1220,7 +1221,7 @@ public final class Content {
                 registerBlockEntity("energizerstatus", EnergizerStatusDisplayEntity::new, () -> Blocks.ENERGIZER_STATUS_DISPLAY::get);
 
         public static final Supplier<BlockEntityType<EnergizerComputerPortEntity>> ENERGIZER_COMPUTERPORT =
-                registerBlockEntity("energizercomputerport", EnergizerComputerPortEntity::new, () -> Blocks.ENERGIZER_COMPUTERPORT::get);
+                registerBlockEntity("energizercomputerport", OCComputerPorts::energizer, () -> Blocks.ENERGIZER_COMPUTERPORT::get);
 
         //endregion
         //region internals

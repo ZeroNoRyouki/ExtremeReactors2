@@ -21,6 +21,7 @@ package it.zerono.mods.extremereactors;
 import it.zerono.mods.extremereactors.api.internal.modpack.wrapper.ApiWrapper;
 import it.zerono.mods.extremereactors.config.Config;
 import it.zerono.mods.extremereactors.gamecontent.Content;
+import it.zerono.mods.extremereactors.gamecontent.compat.opencomputers.OCComputerPorts;
 import it.zerono.mods.extremereactors.gamecontent.command.ExtremeReactorsCommand;
 import it.zerono.mods.extremereactors.gamecontent.mekanism.IMekanismService;
 import it.zerono.mods.extremereactors.gamecontent.multiblock.fluidizer.network.UpdateFluidizerFluidStatus;
@@ -206,6 +207,8 @@ public class ExtremeReactors {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.TileEntityTypes.ENERGIZER_POWERPORT_FE_ACTIVE.get(),
                 ExtremeReactors::getEnergyStorageCapability);
         IComputerCraftService.SERVICE.get().registerCapabilityProvider(event, Content.TileEntityTypes.ENERGIZER_COMPUTERPORT.get());
+
+        OCComputerPorts.registerCapabilities(event);
     }
 
     @Nullable
